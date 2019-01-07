@@ -63,6 +63,10 @@ typedef unsigned short ush;
 typedef ush FAR ushf;
 typedef unsigned long  ulg;
 
+#define Z_U8 unsigned __int64
+
+#if 0
+
 /* Find an eight-byte unsigned integer type, Z_U8, the same way as Z_U4 in
    zconf.h: first from the predefined sizes, then for MSVC, lastly from
    limits.h. */
@@ -93,6 +97,8 @@ typedef unsigned long  ulg;
 #  elif (UINT_MAX == 0xffffffffffffffff)
 #    define Z_U8 unsigned
 #  endif
+#endif
+
 #endif
 
 /* Define Z_REG64 if the machine has 64-bit general registers. crc32.c uses

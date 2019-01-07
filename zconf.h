@@ -8,6 +8,10 @@
 #ifndef ZCONF_H
 #define ZCONF_H
 
+#ifndef ZLIB_INSECURE
+#define ZLIB_INSECURE
+#endif
+
 __declspec(thread) extern int inflate_allow_distance_too_far_back;
 
 /*
@@ -256,7 +260,7 @@ __declspec(thread) extern int inflate_allow_distance_too_far_back;
 
 #ifdef Z_SOLO
 #  ifdef _WIN64
-     typedef unsigned long long z_size_t;
+     typedef unsigned __int64 z_size_t;
 #  else
      typedef unsigned long z_size_t;
 #  endif
@@ -540,13 +544,13 @@ typedef uLong FAR uLongf;
 #endif
 
 #ifndef z_off_t
-#  define z_off_t long
+#  define z_off_t __int64
 #endif
 
 #if !defined(_WIN32) && defined(Z_LARGE64)
 #  define z_off64_t off64_t
 #elif defined(__MINGW32__)
-#  define z_off64_t long long
+#  define z_off64_t __int64
 #elif defined(_WIN32) && !defined(__GNUC__)
 #  define z_off64_t __int64
 #elif defined(__GO32__)
