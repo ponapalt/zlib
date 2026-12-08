@@ -106,9 +106,11 @@
      ((defined(_M_X64) || defined(_M_IX86)) && !defined(_M_ARM64EC))) && \
     ((defined(__GNUC__) && \
       (__GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 9))) || \
-     defined(__clang__) || defined(_MSC_VER))
+     defined(__clang__) || (defined(_MSC_VER) && _MSC_VER >= 1500))
 /* =========================================================================
  * SSSE3 on x86 and x86-64. cpuid is used to check for the extensions.
+ * MSVC older than Visual C++ 2008 (_MSC_VER 1500) has neither <tmmintrin.h>
+ * nor <intrin.h>, so it uses the scalar code.
  */
 #define ADLER32_SIMD
 #define ADLER32_SIMD_RT
